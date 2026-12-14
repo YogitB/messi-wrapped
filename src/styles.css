@@ -319,7 +319,14 @@ button { cursor: pointer; }
 .source-list { list-style: none; padding: 0; margin: 0; }
 .source-list li { padding: 0.45rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
 .source-list a { color: var(--sky); }
-.source-list small { display: block; color: var(--muted); }
+.source-list small, .source-line { display: block; color: var(--muted); }
+.source-line { font-size: 0.78rem; margin-top: 0.6rem; max-width: 40rem; }
+.verdict .plain {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.4rem;
+}
+.verdict .plain li { font-size: 0.95rem; }
 
 .paused-flag {
   position: absolute;

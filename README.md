@@ -94,7 +94,7 @@ A few figures in circulation do not match the sources used here. The comments in
 - Ronaldo's goal total is Wikipedia's 988 through 8 December 2026, plus the goal BBC Sport recorded on 12 December. That is 989.
 - Dropped, because it is not a record: "Fifth Champions League-era major individual peak."
 
-Head-to-head, same eight categories: Messi leads assists, Ballon d'Or, World Cups, senior international titles, and senior trophies. Ronaldo leads goals, Champions Leagues, and hat-tricks. Five to three.
+The comparison is 20 categories. Messi leads 15. Ronaldo leads career goals, international goals, Champions League titles, Champions League goals, and hat-tricks. Fifteen to five.
 
 ## Sources
 

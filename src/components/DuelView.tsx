@@ -1,10 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  categoryWinner,
-  messiIntlTitles,
-  ronaldoIntlTitles,
-  type Duel,
-} from "../data/stats";
+import { categoryWinner, type Duel } from "../data/stats";
 import { CountUp } from "./CountUp";
 
 export function DuelView({ duel }: { duel: Duel }) {
@@ -23,21 +18,12 @@ export function DuelView({ duel }: { duel: Duel }) {
       </div>
       <p className={`stamp stamp-${winner}`}>{stamp}</p>
       <p className="lede">{duel.line}</p>
-      {duel.id === "h2h-international" && (
-        <div className="split-lists">
-          <ul>
-            {messiIntlTitles.map((title) => (
-              <li key={title}>{title}</li>
-            ))}
-          </ul>
-          <ul>
-            {ronaldoIntlTitles.map((title) => (
-              <li key={title}>{title}</li>
-            ))}
-          </ul>
-        </div>
-      )}
       {duel.caveat && <p className="note">{duel.caveat}</p>}
+      <p className="source-line">
+        {duel.messi.sourceName === duel.ronaldo.sourceName
+          ? duel.messi.sourceName
+          : `${duel.messi.sourceName}. ${duel.ronaldo.sourceName}.`}
+      </p>
     </div>
   );
 }

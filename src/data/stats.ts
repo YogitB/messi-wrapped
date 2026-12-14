@@ -159,6 +159,50 @@ const OPTA: Source = {
   asOf: "2026-11-03",
 };
 
+const WC_SCORERS: Source = {
+  sourceName: "Wikipedia, List of FIFA World Cup top goalscorers",
+  sourceUrl: "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_top_goalscorers",
+  asOf: "2026-07-19",
+};
+
+const FIFA_BALL: Source = {
+  sourceName: "FIFA, Golden Ball winners at the World Cup",
+  sourceUrl:
+    "https://www.fifa.com/en/tournaments/mens/worldcup/articles/golden-ball-winners-highlights",
+  asOf: "2026-06-01",
+};
+
+const SHOE: Source = {
+  sourceName: "Wikipedia, European Golden Shoe",
+  sourceUrl: "https://en.wikipedia.org/wiki/European_Golden_Shoe",
+  asOf: "2026-12-07",
+};
+
+const RIVALRY: Source = {
+  sourceName: "Wikipedia, Messi–Ronaldo rivalry",
+  sourceUrl: "https://en.wikipedia.org/wiki/Messi%E2%80%93Ronaldo_rivalry",
+  asOf: "2026-12-05",
+};
+
+const WORLD_RECORDS: Source = {
+  sourceName: "Wikipedia, List of world association football records",
+  sourceUrl: "https://en.wikipedia.org/wiki/List_of_world_association_football_records",
+  asOf: "2026-12-08",
+};
+
+const CLASICO: Source = {
+  sourceName: "Wikipedia, El Clásico",
+  sourceUrl: "https://en.wikipedia.org/wiki/El_Cl%C3%A1sico",
+  asOf: "2026-05-10",
+};
+
+const ESPN_WC: Source = {
+  sourceName: "ESPN, Cristiano Ronaldo at the World Cup",
+  sourceUrl:
+    "https://www.espn.com/soccer/story/_/id/48956258/cristiano-ronaldo-world-cup-history-results-stats",
+  asOf: "2026-07-06",
+};
+
 function num(
   id: string,
   value: number,
@@ -349,6 +393,30 @@ export const stats = {
       "ESPN's season total when it reported that he won the 2026 MLS Golden Boot again. He was then shut out across the two first-round playoff games.",
     ),
     mlsAssists2026: num("messi-mls-assists-2026", 17, ESPN_EXIT),
+    nonPenaltyGoals: num(
+      "messi-non-penalty-goals",
+      822,
+      WORLD_RECORDS,
+      "Wikipedia's world-record list, as of 8 Dec 2026: most non-penalty goals. His last match of 2026 was 27 Nov, so this still matches the 937 career total.",
+    ),
+    penaltyGoals: num(
+      "messi-penalty-goals",
+      115,
+      WORLD_RECORDS,
+      "937 career goals minus the 822 non-penalty goals on Wikipedia's world-record list. 937 − 822 = 115.",
+    ),
+    leagueTitles: num(
+      "messi-league-titles",
+      12,
+      RIVALRY,
+      "Ten Spanish league titles and two French league titles. The rivalry page lists twelve league titles and counts the MLS Cup separately.",
+    ),
+    h2hWins: num(
+      "messi-h2h-wins",
+      15,
+      BIO,
+      "Competitive club matches against teams that featured Ronaldo: 15 wins, 9 draws, 10 losses. They have not met in a competitive match since 2020.",
+    ),
   },
   ronaldo: {
     careerGoals: num(
@@ -387,6 +455,70 @@ export const stats = {
     ),
     intlGoals: num("ronaldo-intl-goals", 146, RON),
     caps: num("ronaldo-caps", 234, RON),
+    worldCupGoals: num(
+      "ronaldo-wc-goals",
+      11,
+      WC_SCORERS,
+      "Wikipedia's World Cup scorers table: 11 goals in 27 matches. FIFA and ESPN, both on 6 Jul 2026, give the same 11 goals and 27 appearances.",
+    ),
+    worldCupApps: num("ronaldo-wc-apps", 27, WC_SCORERS),
+    worldCupAssists: num("ronaldo-wc-assists", 2, ESPN_WC),
+    worldCupGoldenBalls: num(
+      "ronaldo-wc-golden-balls",
+      0,
+      FIFA_BALL,
+      "FIFA's Golden Ball winners list does not include Cristiano Ronaldo. The 1998 winner was the Brazilian Ronaldo.",
+    ),
+    euros: num("ronaldo-euros", 1, RON_BIO),
+    theBest: num("ronaldo-the-best", 2, RON_BIO),
+    goldenShoes: num(
+      "ronaldo-golden-shoes",
+      4,
+      SHOE,
+      "2007–08, 2010–11, 2013–14 shared with Luis Suárez, and 2014–15. Wikipedia ranks him second, behind Messi's six.",
+    ),
+    penaltyGoals: num(
+      "ronaldo-penalty-goals",
+      185,
+      WORLD_RECORDS,
+      "Wikipedia's record for most penalty goals, as of 8 Dec 2026. The 12 Dec goal was not a penalty, so the total stays 185.",
+    ),
+    nonPenaltyGoals: num(
+      "ronaldo-non-penalty-goals",
+      804,
+      WORLD_RECORDS,
+      "988 senior goals through the 8 Dec 2026 match, minus 185 penalties, is 803. BBC Sport's 12 Dec goal was not a penalty, so the non-penalty total is 804.",
+    ),
+    laLigaGoals: num(
+      "ronaldo-laliga-goals",
+      311,
+      RON,
+      "The achievements page splits his 988 senior goals by competition and lists 311 in the Spanish league. He left that league in 2018.",
+    ),
+    leagueTitles: num(
+      "ronaldo-league-titles",
+      8,
+      RIVALRY,
+      "Three English titles, two Spanish, two Italian, and the 2025–26 Saudi title. The rivalry page says eight league titles.",
+    ),
+    clasicoGoals: num(
+      "ronaldo-clasico-goals",
+      18,
+      CLASICO,
+      "Wikipedia's El Clásico scorers table: 9 in the league, 5 in the Spanish Cup, 4 in the Spanish Super Cup. That is 18, tied for second.",
+    ),
+    h2hWins: num(
+      "ronaldo-h2h-wins",
+      10,
+      BIO,
+      "The other side of Messi's competitive club record against teams that featured Ronaldo: 10 wins, 9 draws, 15 losses.",
+    ),
+    intlAssists: num(
+      "ronaldo-intl-assists",
+      36,
+      RON,
+      "Wikipedia's record list: most assists for Portugal, 36. He retired from the national team in November 2026.",
+    ),
   },
   mbappe: {
     worldCupGoals: num(
@@ -540,62 +672,148 @@ export const duels: Duel[] = [
     label: "Career goals",
     messi: stats.messi.careerGoals,
     ronaldo: stats.ronaldo.careerGoals,
-    line: "He still has the goals. Annoying, and true.",
+    line: "Ronaldo has more goals. He also has 185 penalties to Messi's 115. Take the penalties out and the lead changes hands.",
     caveat:
-      "Messi is Wikipedia's total through 10 Dec 2026. Ronaldo is Wikipedia's 988 through 8 Dec, plus the goal BBC Sport recorded on 12 Dec.",
+      "Messi is Wikipedia's total through 10 Dec 2026. Ronaldo is Wikipedia's 988 through 8 Dec, plus the goal BBC Sport recorded on 12 Dec. Penalty totals are on the next slide's sources.",
+  },
+  {
+    id: "h2h-non-penalty",
+    label: "Non-penalty goals",
+    messi: stats.messi.nonPenaltyGoals,
+    ronaldo: stats.ronaldo.nonPenaltyGoals,
+    line: "There it is. 822 to 804. The goal record was a penalty record wearing a nice shirt.",
+    caveat:
+      "Messi's 822 is Wikipedia's non-penalty record, as of 8 Dec 2026. Ronaldo's 804 is 988 goals through that date, minus his record 185 penalties, plus the non-penalty goal on 12 Dec.",
   },
   {
     id: "h2h-assists",
     label: "Career assists",
     messi: stats.messi.careerAssists,
     ronaldo: stats.ronaldo.careerAssists,
-    line: "This is the category. The ledgers disagree on the size of the lead, not on who has it.",
+    line: "Goals are a conversation. Assists are the part where the other guy has to leave the room.",
     caveat:
-      "Not one ledger. Wikipedia's official-recorded total for Messi is 428. Opta had Ronaldo at 261 in November 2026. Broader counts put Ronaldo nearer 290, and a stricter count puts Messi nearer 409. He leads either way. Ronaldo also assisted a goal on 12 December, after that Opta snapshot.",
+      "Not one ledger. Wikipedia's official-recorded total for Messi is 428. Opta had Ronaldo at 261 in November 2026. Broader counts put Ronaldo nearer 290, and a stricter count puts Messi nearer 409. He leads either way.",
   },
   {
     id: "h2h-ballons",
     label: "Ballon d'Or awards",
     messi: stats.messi.ballons,
     ronaldo: stats.ronaldo.ballons,
-    line: "Eight to five. The 2026 award went to Harry Kane. The record did not move.",
+    line: "Eight to five. Harry Kane won the 2026 one. The record still has Messi's name on it.",
+  },
+  {
+    id: "h2h-the-best",
+    label: "The Best FIFA awards",
+    messi: stats.messi.theBest,
+    ronaldo: stats.ronaldo.theBest,
+    line: "Three to two, just for the award that is actually called The Best. The older FIFA prizes are a separate shelf.",
+  },
+  {
+    id: "h2h-golden-shoes",
+    label: "European Golden Shoes",
+    messi: stats.messi.goldenShoes,
+    ronaldo: stats.ronaldo.goldenShoes,
+    line: "Six to four. Second place in the Golden Shoe race is still a very nice career.",
   },
   {
     id: "h2h-world-cups",
     label: "World Cups",
     messi: stats.messi.worldCupTitles,
     ronaldo: stats.ronaldo.worldCupTitles,
-    line: "One star. Spain won the 2026 final. Portugal did not.",
+    line: "One star. Spain won the 2026 final. Portugal did not. This is the whole argument, and also not the whole argument.",
   },
   {
-    id: "h2h-international",
-    label: "Senior international titles",
-    messi: stats.messi.seniorIntlTitles,
-    ronaldo: stats.ronaldo.seniorIntlTitles,
-    line: "Four to three. The Olympic gold and the under-20 World Cup are real, and they are not in this bar.",
+    id: "h2h-golden-balls",
+    label: "World Cup Golden Balls",
+    messi: stats.messi.goldenBalls,
+    ronaldo: stats.ronaldo.worldCupGoldenBalls,
+    line: "Two to zero. The only Ronaldo on FIFA's Golden Ball list is the Brazilian one, from 1998.",
+  },
+  {
+    id: "h2h-wc-goals",
+    label: "World Cup goals",
+    messi: stats.messi.worldCupGoals,
+    ronaldo: stats.ronaldo.worldCupGoals,
+    line: "Twenty-one to eleven. Messi also has 12 World Cup assists to Ronaldo's 2, in 34 games to 27.",
+  },
+  {
+    id: "h2h-continental",
+    label: "Copa América vs Euros",
+    messi: stats.messi.copaAmerica,
+    ronaldo: stats.ronaldo.euros,
+    line: "Two Copa Américas to one European Championship. Ronaldo also has two Nations League titles. Messi has the Finalissima, and the World Cup.",
+  },
+  {
+    id: "h2h-intl-goals",
+    label: "International goals",
+    messi: stats.messi.intlGoals,
+    ronaldo: stats.ronaldo.intlGoals,
+    line: "146 to 126. The national-team scoring record is his. The trophy, and the assists, are not.",
+  },
+  {
+    id: "h2h-intl-assists",
+    label: "International assists",
+    messi: stats.messi.intlAssists,
+    ronaldo: stats.ronaldo.intlAssists,
+    line: "Sixty-seven to thirty-six. Scoring for your country is great. Setting the table is how you win the tournament.",
+  },
+  {
+    id: "h2h-leagues",
+    label: "League titles",
+    messi: stats.messi.leagueTitles,
+    ronaldo: stats.ronaldo.leagueTitles,
+    line: "Twelve to eight. Ten of Messi's were in Spain. Ronaldo's eight are spread across England, Spain, Italy, and Saudi Arabia.",
+  },
+  {
+    id: "h2h-laliga-goals",
+    label: "Spanish league goals",
+    messi: stats.messi.laLigaGoals,
+    ronaldo: stats.ronaldo.laLigaGoals,
+    line: "474 to 311. He is second on the list. The list is named after the guy in first.",
+  },
+  {
+    id: "h2h-clasico",
+    label: "Clásico goals",
+    messi: stats.messi.clasicoGoals,
+    ronaldo: stats.ronaldo.clasicoGoals,
+    line: "26 to 18. When they shared a city, the fixture's record book picked a favorite.",
+  },
+  {
+    id: "h2h-meetings",
+    label: "Head-to-head wins",
+    messi: stats.messi.h2hWins,
+    ronaldo: stats.ronaldo.h2hWins,
+    line: "Fifteen wins to ten in competitive club matches, with nine draws. They stopped meeting. The score did not.",
   },
   {
     id: "h2h-ucl",
     label: "Champions Leagues",
     messi: stats.messi.ucl,
     ronaldo: stats.ronaldo.ucl,
-    line: "Five to four. He can have this one. He also has the Champions League goal record, 140 to 129.",
+    line: "Five to four. He can have this one. It is a real one. It is not the World Cup.",
   },
   {
-    id: "h2h-trophies",
-    label: "Senior team trophies",
-    messi: stats.messi.seniorTrophies,
-    ronaldo: stats.ronaldo.seniorTrophies,
-    line: "Forty-five to thirty-five, on Wikipedia's senior lists. Friendlies are out of both.",
-    caveat:
-      "Messi's 45 leaves out the 2005 Spanish Super Cup he did not play. Counting it, or the youth honors, is how other sites land on 46 to 49.",
+    id: "h2h-ucl-goals",
+    label: "Champions League goals",
+    messi: stats.messi.uclGoals,
+    ronaldo: stats.ronaldo.uclGoals,
+    line: "140 to 129. Same story as the trophy: he leads, and the lead is honest.",
   },
   {
     id: "h2h-hat-tricks",
     label: "Hat-tricks",
     messi: stats.messi.hatTricks,
     ronaldo: stats.ronaldo.hatTricks,
-    line: "Sixty-seven to sixty-two. More hat-tricks for him. Messi still has the Spanish-league record, 36, and a Guinness mark of 8 in the Champions League.",
+    line: "Sixty-seven to sixty-two. More hat-tricks for him. Messi still has the Spanish-league record, 36.",
+  },
+  {
+    id: "h2h-trophies",
+    label: "Senior team trophies",
+    messi: stats.messi.seniorTrophies,
+    ronaldo: stats.ronaldo.seniorTrophies,
+    line: "Forty-five to thirty-five. You can argue about a super cup. You cannot argue your way to a World Cup.",
+    caveat:
+      "Wikipedia's senior lists. Messi's 45 leaves out the 2005 Spanish Super Cup he did not play. Counting it, or the youth honors, is how other sites land on 46 to 49.",
   },
 ];
 

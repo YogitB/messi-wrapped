@@ -334,7 +334,7 @@ const views: Record<string, () => ReactNode> = {
         Ronaldo
       </h2>
       <p className="lede">
-        The tone here is biased. The numbers are not. If he leads a category, the bar says so.
+        Twenty categories. The jokes are free. The numbers had to survive a source check.
       </p>
       <PhotoEdit id="qatar" treatment="halftone" className="photo-slim" />
     </div>
@@ -343,8 +343,8 @@ const views: Record<string, () => ReactNode> = {
   scoreboard: () => {
     const score = tally(duels);
     return (
-      <div className="stack">
-        <p className="kicker">Eight categories</p>
+      <div className="stack verdict">
+        <p className="kicker">The verdict</p>
         <h2 className="display">
           <CountUp value={score.messi} />
           <span className="vs">–</span>
@@ -366,7 +366,9 @@ const views: Record<string, () => ReactNode> = {
             );
           })}
         </ul>
-        <p className="lede">Five to three. He does not need all eight.</p>
+        <p className="lede">
+          {score.messi} categories to {score.ronaldo}. Ronaldo keeps the raw goals, the international goals, both Champions League counts, and the hat-tricks. Messi takes the rest.
+        </p>
       </div>
     );
   },
@@ -385,7 +387,9 @@ const views: Record<string, () => ReactNode> = {
           <CardStat value={stats.messi.careerGoals.value} label="Career goals" />
         </div>
         <p>{closingLine}</p>
-        <p className="goat-foot">As of December 2026 · Yogit Bharane</p>
+        <p className="goat-foot">
+          Verdict {tally(duels).messi}–{tally(duels).ronaldo} · December 2026 · Yogit Bharane
+        </p>
       </div>
       <button
         type="button"

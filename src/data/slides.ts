@@ -39,7 +39,7 @@ const duelsSlides: Slide[] = duels.map((duel) => ({
 }));
 
 const ending: Slide[] = [
-  { id: "scoreboard", duration: 11000, theme: "theme-gold", label: "Category winners" },
+  { id: "scoreboard", duration: 16000, theme: "theme-gold", label: "The verdict" },
   { id: "goat", duration: 18000, theme: "theme-intro", label: "GOAT card" },
   { id: "credits", duration: 20000, theme: "theme-night", label: "Sources" },
 ];

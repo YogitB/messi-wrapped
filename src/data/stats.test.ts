@@ -84,14 +84,18 @@ describe("slide order", () => {
     expect(at("barcelona")).toBeLessThan(at("argentina"));
     expect(at("argentina")).toBeLessThan(at("versus"));
     expect(at("versus")).toBeLessThan(at("h2h-goals"));
-    expect(at("h2h-goals")).toBeLessThan(at("h2h-assists"));
+    expect(at("h2h-goals")).toBeLessThan(at("h2h-non-penalty"));
+    expect(at("h2h-non-penalty")).toBeLessThan(at("h2h-assists"));
     expect(at("h2h-assists")).toBeLessThan(at("h2h-ballons"));
-    expect(at("h2h-ballons")).toBeLessThan(at("h2h-world-cups"));
-    expect(at("h2h-world-cups")).toBeLessThan(at("h2h-international"));
-    expect(at("h2h-international")).toBeLessThan(at("h2h-ucl"));
-    expect(at("h2h-ucl")).toBeLessThan(at("h2h-trophies"));
-    expect(at("h2h-trophies")).toBeLessThan(at("h2h-hat-tricks"));
-    expect(at("h2h-hat-tricks")).toBeLessThan(at("scoreboard"));
+    expect(at("h2h-world-cups")).toBeLessThan(at("h2h-golden-balls"));
+    expect(at("h2h-golden-balls")).toBeLessThan(at("h2h-wc-goals"));
+    expect(at("h2h-ucl")).toBeLessThan(at("h2h-ucl-goals"));
+    expect(at("h2h-hat-tricks")).toBeLessThan(at("h2h-trophies"));
+    expect(at("h2h-trophies")).toBeLessThan(at("scoreboard"));
+    for (const duel of duels) {
+      expect(at(duel.id)).toBeGreaterThan(at("versus"));
+      expect(at(duel.id)).toBeLessThan(at("scoreboard"));
+    }
     expect(at("scoreboard")).toBeLessThan(at("goat"));
     expect(at("goat")).toBeLessThan(at("credits"));
     expect(ids.at(-1)).toBe("credits");
@@ -112,8 +116,33 @@ describe("category winners", () => {
     expect(categoryWinner(1, 1)).toBe("level");
   });
 
-  it("tallies five categories to three", () => {
-    expect(tally(duels)).toEqual({ messi: 5, ronaldo: 3, level: 0 });
+  it("tallies the verdict fifteen to five", () => {
+    expect(tally(duels)).toEqual({ messi: 15, ronaldo: 5, level: 0 });
+  });
+
+  it("keeps the new comparisons on sourced numbers", () => {
+    expect(stats.messi.goldenBalls.value).toBe(2);
+    expect(stats.ronaldo.worldCupGoldenBalls.value).toBe(0);
+    expect(stats.messi.worldCupGoals.value).toBe(21);
+    expect(stats.ronaldo.worldCupGoals.value).toBe(11);
+    expect(stats.messi.goldenShoes.value).toBe(6);
+    expect(stats.ronaldo.goldenShoes.value).toBe(4);
+    expect(stats.messi.nonPenaltyGoals.value).toBe(822);
+    expect(stats.ronaldo.nonPenaltyGoals.value).toBe(804);
+    expect(stats.messi.nonPenaltyGoals.value).toBeGreaterThan(stats.ronaldo.nonPenaltyGoals.value);
+    expect(stats.messi.clasicoGoals.value).toBe(26);
+    expect(stats.ronaldo.clasicoGoals.value).toBe(18);
+    expect(stats.messi.h2hWins.value).toBe(15);
+    expect(stats.ronaldo.h2hWins.value).toBe(10);
+    expect(stats.messi.leagueTitles.value).toBe(12);
+    expect(stats.ronaldo.leagueTitles.value).toBe(8);
+    expect(stats.messi.copaAmerica.value).toBe(2);
+    expect(stats.ronaldo.euros.value).toBe(1);
+    for (const duel of duels) {
+      expect(duel.line.length).toBeGreaterThan(10);
+      expect(duel.messi.sourceUrl).toMatch(/^https:\/\//);
+      expect(duel.ronaldo.sourceUrl).toMatch(/^https:\/\//);
+    }
   });
 
   it("does not hide the assist-ledger caveat", () => {

@@ -1,4 +1,4 @@
-import { closingLine, stats } from "../data/stats";
+import { closingLine, duels, stats, tally } from "../data/stats";
 
 /**
  * Draws the share card onto a canvas and downloads it as a PNG.
@@ -86,9 +86,14 @@ function draw(ctx: CanvasRenderingContext2D) {
   const lines = wrap(ctx, closingLine, 920);
   lines.forEach((line, i) => ctx.fillText(line, 72, 1010 + i * 44));
 
+  const score = tally(duels);
   ctx.fillStyle = "#9fb0c6";
   ctx.font = "500 24px Outfit, sans-serif";
-  ctx.fillText("As of December 2026  ·  Yogit Bharane", 72, 1260);
+  ctx.fillText(
+    `Verdict ${score.messi}–${score.ronaldo}  ·  December 2026  ·  Yogit Bharane`,
+    72,
+    1260,
+  );
   ctx.fillText("Figures from Wikipedia, FIFA, MLS, and ESPN.", 72, 1296);
 }
 
